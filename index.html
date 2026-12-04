@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Sakshi! 🎂✨💖</title>
+  <title>Happy Birthday Sakshi! 🎂🎧💖</title>
   <style>
     :root {
       --pink: #e91e63;
@@ -144,6 +144,16 @@
       color: var(--pink);
       border: 2px solid #f48fb1;
       box-shadow: none;
+    }
+
+    .music-note {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--deep);
+      background: #fff0f6;
+      padding: 10px 14px;
+      border-radius: 14px;
+      display: none;
     }
 
     /* Live Age Celebration Counter */
@@ -292,7 +302,7 @@
     }
     .photo-slot img {
       width: 100%;
-      height: 170px;
+      height: 185px;
       object-fit: cover;
       border-radius: 12px;
       display: block;
@@ -386,7 +396,7 @@
     <!-- Hero Card -->
     <section class="card hero">
       <div class="badge">✨ SPECIAL BIRTHDAY EDITION • 14 DECEMBER ✨</div>
-      <div class="hero-emoji">🎂🎈💖</div>
+      <div class="hero-emoji">🎂🎧💖</div>
       <h1>Happy Birthday, Sakshi!</h1>
       <p>
         जन्मदिन की अनंत शुभकामनाएँ, साक्षी! 🌟<br />
@@ -395,9 +405,16 @@
 
       <div class="btn-row">
         <button onclick="triggerSurpriseAndConfetti()">सरप्राइज़ खोलें + Confetti 🎊</button>
-        <button class="secondary" onclick="toggleMelody()" id="melody-btn">🎵 बर्थडे धुन बजाएं</button>
+        <button class="secondary" onclick="toggleDjBeat()" id="dj-beat-btn">🎧 DJ Beat चलाएं</button>
+        <button class="secondary" onclick="toggleCustomSong()" id="song-btn">🎶 DJ गाना (MP3)</button>
         <button class="secondary" onclick="launchConfetti(140)">✨ Confetti Blast</button>
       </div>
+
+      <audio id="dj-song-audio" preload="none">
+        <source src="dj-song.mp3" type="audio/mpeg" />
+      </audio>
+
+      <div class="music-note" id="music-note"></div>
 
       <div class="surprise-output" id="main-surprise">
         🎁 <strong>Grand Birthday Wish:</strong> साक्षी, तुम जितनी प्यारी और खास हो, तुम्हारी दुनिया भी उतनी ही खूबसूरत और खुशनुमा हो। हर दिन एक नया तोहफ़ा लेकर आए! 💖🥳
@@ -448,6 +465,29 @@
       <div class="dob-row">
         <span>📅 जन्मतिथि बदलकर देखें:</span>
         <input type="date" id="dob-input" value="2007-12-14" onchange="updateDobFromInput(this.value)" />
+      </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="card">
+      <h2>📸 खास यादों की गैलरी</h2>
+      <div class="photo-grid">
+        <div class="photo-slot">
+          <img id="photo-1" src="IMG_20261204_132842.jpg" alt="Sakshi Memory 1" onerror="this.src='https://placehold.co/400x320/ffe3ec/880e4f?text=Sakshi+Photo+1'" />
+          <div class="photo-caption">सबसे प्यारी मुस्कान 😊</div>
+        </div>
+        <div class="photo-slot">
+          <img id="photo-2" src="IMG_20261204_132912.jpg" alt="Sakshi Memory 2" onerror="this.src='https://placehold.co/400x320/fce4ec/880e4f?text=Sakshi+Photo+2'" />
+          <div class="photo-caption">यादगार पल ✨</div>
+        </div>
+        <div class="photo-slot">
+          <img id="photo-3" src="IMG_20261204_133010.jpg" alt="Sakshi Memory 3" onerror="this.src='https://placehold.co/400x320/f8bbd0/880e4f?text=Birthday+Vibes'" />
+          <div class="photo-caption">Birthday Celebrations 🎂</div>
+        </div>
+        <div class="photo-slot">
+          <img id="photo-4" src="IMG_20261204_133043.jpg" alt="Sakshi Memory 4" onerror="this.src='https://placehold.co/400x320/ffd1e3/880e4f?text=Special+Moment'" />
+          <div class="photo-caption">खास लम्हा 💖</div>
+        </div>
       </div>
     </section>
 
@@ -560,28 +600,6 @@
       </div>
     </section>
 
-    <!-- Photo Gallery (Optional local images) -->
-    <section class="card">
-      <h2>📸 खास यादों की गैलरी</h2>
-      <p style="font-size: 0.95rem;">
-        टिप्पणी: अगर आप अपनी GitHub repository में <code>sakshi1.jpg</code>, <code>sakshi2.jpg</code> और <code>sakshi3.jpg</code> अपलोड करेंगे, तो वे यहाँ अपने आप दिखने लगेंगी!
-      </p>
-      <div class="photo-grid">
-        <div class="photo-slot">
-          <img src="sakshi1.jpg" alt="Sakshi Memory 1" onerror="this.src='https://placehold.co/400x300/ffe3ec/880e4f?text=Sakshi+Photo+1'" />
-          <div class="photo-caption">सबसे प्यारी मुस्कान 😊</div>
-        </div>
-        <div class="photo-slot">
-          <img src="sakshi2.jpg" alt="Sakshi Memory 2" onerror="this.src='https://placehold.co/400x300/fce4ec/880e4f?text=Sakshi+Photo+2'" />
-          <div class="photo-caption">यादगार पल ✨</div>
-        </div>
-        <div class="photo-slot">
-          <img src="sakshi3.jpg" alt="Sakshi Memory 3" onerror="this.src='https://placehold.co/400x300/f8bbd0/880e4f?text=Birthday+Vibes'" />
-          <div class="photo-caption">Birthday Celebrations 🎂</div>
-        </div>
-      </div>
-    </section>
-
     <div class="footer-note">
       Made with ❤️ & lots of good wishes for Sakshi! 🎈🎉
     </div>
@@ -589,7 +607,6 @@
 
   <script>
     // 0. Live Age Celebration Counter
-    // साक्षी की जन्मतिथि: 14 दिसंबर 2007 (YYYY-MM-DD)
     let SAKSHI_BIRTHDAY = '2007-12-14';
 
     const hindiMonths = [
@@ -635,16 +652,12 @@
         months += 12;
       }
 
-      const hours = now.getHours();
-      const minutes = now.getMinutes();
-      const seconds = now.getSeconds();
-
       document.getElementById('age-years').textContent = years;
       document.getElementById('age-months').textContent = months;
       document.getElementById('age-days').textContent = days;
-      document.getElementById('age-hours').textContent = pad2(hours);
-      document.getElementById('age-minutes').textContent = pad2(minutes);
-      document.getElementById('age-seconds').textContent = pad2(seconds);
+      document.getElementById('age-hours').textContent = pad2(now.getHours());
+      document.getElementById('age-minutes').textContent = pad2(now.getMinutes());
+      document.getElementById('age-seconds').textContent = pad2(now.getSeconds());
 
       const diffMs = now - birthDate;
       const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
@@ -673,7 +686,7 @@
     updateLiveAgeCounter();
     setInterval(updateLiveAgeCounter, 1000);
 
-    // 1. Create Floating Balloons
+    // 1. Floating Balloons
     const balloonEmojis = ['🎈', '🩷', '🎀', '✨', '🥳', '💖'];
     const balloonsContainer = document.getElementById('balloons');
     for (let i = 0; i < 16; i++) {
@@ -741,49 +754,140 @@
       launchConfetti(140);
     }
 
-    // 4. WebAudio Happy Birthday Tune
-    let audioCtx = null;
-    let isPlayingTune = false;
-    let tuneTimeout = null;
+    // 4A. Energetic DJ Beat
+    let djCtx = null;
+    let djPlaying = false;
+    let djStep = 0;
+    let djTimer = null;
 
-    const notes = [
-      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.35 }, { f: 293.66, d: 0.7 },
-      { f: 261.63, d: 0.7 }, { f: 349.23, d: 0.7 }, { f: 329.63, d: 1.1 },
-      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.35 }, { f: 293.66, d: 0.7 },
-      { f: 261.63, d: 0.7 }, { f: 392.00, d: 0.7 }, { f: 349.23, d: 1.1 }
+    const synthPattern = [
+      523.25, 0, 659.25, 783.99,
+      587.33, 0, 783.99, 880.00,
+      659.25, 0, 783.99, 1046.50,
+      783.99, 659.25, 587.33, 523.25
     ];
 
-    function toggleMelody() {
-      const btn = document.getElementById('melody-btn');
-      if (isPlayingTune) {
-        isPlayingTune = false;
-        clearTimeout(tuneTimeout);
-        btn.textContent = '🎵 बर्थडे धुन बजाएं';
+    function playKick(time) {
+      const osc = djCtx.createOscillator();
+      const gain = djCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(145, time);
+      osc.frequency.exponentialRampToValueAtTime(42, time + 0.14);
+      gain.gain.setValueAtTime(0.35, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
+      osc.connect(gain);
+      gain.connect(djCtx.destination);
+      osc.start(time);
+      osc.stop(time + 0.17);
+    }
+
+    function playHat(time, accent = false) {
+      const bufferSize = Math.floor(djCtx.sampleRate * 0.05);
+      const buffer = djCtx.createBuffer(1, bufferSize, djCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const noise = djCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = djCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = accent ? 6500 : 8000;
+
+      const gain = djCtx.createGain();
+      gain.gain.setValueAtTime(accent ? 0.12 : 0.06, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.05);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(djCtx.destination);
+      noise.start(time);
+    }
+
+    function playSynth(time, freq) {
+      if (!freq) return;
+      const osc = djCtx.createOscillator();
+      const gain = djCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, time);
+
+      const filter = djCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 2200;
+
+      gain.gain.setValueAtTime(0.08, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.18);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(djCtx.destination);
+      osc.start(time);
+      osc.stop(time + 0.19);
+    }
+
+    function stopDjBeat() {
+      djPlaying = false;
+      clearTimeout(djTimer);
+      document.getElementById('dj-beat-btn').textContent = '🎧 DJ Beat चलाएं';
+    }
+
+    function toggleDjBeat() {
+      const btn = document.getElementById('dj-beat-btn');
+      const note = document.getElementById('music-note');
+      if (djPlaying) {
+        stopDjBeat();
+        note.style.display = 'none';
         return;
       }
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      isPlayingTune = true;
-      btn.textContent = '⏸️ धुन रोकें';
+      const audio = document.getElementById('dj-song-audio');
+      audio.pause();
+      document.getElementById('song-btn').textContent = '🎶 DJ गाना (MP3)';
 
-      let idx = 0;
-      function playNext() {
-        if (!isPlayingTune) return;
-        const n = notes[idx % notes.length];
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.value = n.f;
-        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + n.d * 0.95);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + n.d);
-        idx++;
-        tuneTimeout = setTimeout(playNext, n.d * 1000);
+      djCtx = djCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (djCtx.state === 'suspended') djCtx.resume();
+
+      djPlaying = true;
+      btn.textContent = '⏹️ DJ Beat रोकें';
+      note.style.display = 'block';
+      note.textContent = '🎧 DJ Party Beat ऑन है!';
+
+      const stepMs = 155;
+      function tick() {
+        if (!djPlaying) return;
+        const now = djCtx.currentTime;
+        if (djStep % 4 === 0) playKick(now);
+        playHat(now, djStep % 4 === 2);
+        playSynth(now, synthPattern[djStep % synthPattern.length]);
+        djStep++;
+        djTimer = setTimeout(tick, stepMs);
       }
-      playNext();
+      tick();
+    }
+
+    // 4B. Custom MP3 Song ("dj-song.mp3")
+    function toggleCustomSong() {
+      const audio = document.getElementById('dj-song-audio');
+      const btn = document.getElementById('song-btn');
+      const note = document.getElementById('music-note');
+
+      if (!audio.paused) {
+        audio.pause();
+        btn.textContent = '🎶 DJ गाना (MP3)';
+        note.style.display = 'none';
+        return;
+      }
+
+      stopDjBeat();
+      audio.play().then(() => {
+        btn.textContent = '⏸️ गाना रोकें';
+        note.style.display = 'block';
+        note.textContent = '🎶 आपका DJ गाना (dj-song.mp3) बज रहा है!';
+      }).catch(() => {
+        note.style.display = 'block';
+        note.textContent =
+          '💡 अपना MP3 गाना चलाने के लिए repository में "dj-song.mp3" नाम से फ़ाइल अपलोड करें।';
+      });
     }
 
     // 5. Cake & Candle Actions
