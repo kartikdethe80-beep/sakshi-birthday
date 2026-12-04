@@ -148,9 +148,11 @@
 
     .music-note {
       margin-top: 12px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 600;
       color: var(--deep);
       background: #fff0f6;
+      border: 1px solid #f8bbd0;
       padding: 10px 14px;
       border-radius: 14px;
       display: none;
@@ -286,34 +288,6 @@
       font-size: 0.98rem;
     }
 
-    /* Photo Gallery */
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-top: 10px;
-    }
-    .photo-slot {
-      background: #fff0f6;
-      border-radius: 18px;
-      padding: 10px;
-      text-align: center;
-      border: 1px solid #f8bbd0;
-    }
-    .photo-slot img {
-      width: 100%;
-      height: 185px;
-      object-fit: cover;
-      border-radius: 12px;
-      display: block;
-    }
-    .photo-caption {
-      font-size: 0.88rem;
-      color: var(--deep);
-      margin-top: 8px;
-      font-weight: 600;
-    }
-
     /* Interactive Cake */
     .cake-stage {
       text-align: center;
@@ -405,12 +379,12 @@
 
       <div class="btn-row">
         <button onclick="triggerSurpriseAndConfetti()">सरप्राइज़ खोलें + Confetti 🎊</button>
-        <button class="secondary" onclick="toggleDjBeat()" id="dj-beat-btn">🎧 DJ Beat चलाएं</button>
-        <button class="secondary" onclick="toggleCustomSong()" id="song-btn">🎶 DJ गाना (MP3)</button>
+        <button class="secondary" onclick="toggleDjPartySong()" id="dj-btn">🎧 DJ सॉन्ग चलाएं</button>
+        <button class="secondary" onclick="toggleCustomMp3()" id="mp3-btn">🎶 MP3 सॉन्ग</button>
         <button class="secondary" onclick="launchConfetti(140)">✨ Confetti Blast</button>
       </div>
 
-      <audio id="dj-song-audio" preload="none">
+      <audio id="dj-mp3-audio" preload="none">
         <source src="dj-song.mp3" type="audio/mpeg" />
       </audio>
 
@@ -465,29 +439,6 @@
       <div class="dob-row">
         <span>📅 जन्मतिथि बदलकर देखें:</span>
         <input type="date" id="dob-input" value="2007-12-14" onchange="updateDobFromInput(this.value)" />
-      </div>
-    </section>
-
-    <!-- Photo Gallery -->
-    <section class="card">
-      <h2>📸 खास यादों की गैलरी</h2>
-      <div class="photo-grid">
-        <div class="photo-slot">
-          <img id="photo-1" src="IMG_20261204_132842.jpg" alt="Sakshi Memory 1" onerror="this.src='https://placehold.co/400x320/ffe3ec/880e4f?text=Sakshi+Photo+1'" />
-          <div class="photo-caption">सबसे प्यारी मुस्कान 😊</div>
-        </div>
-        <div class="photo-slot">
-          <img id="photo-2" src="IMG_20261204_132912.jpg" alt="Sakshi Memory 2" onerror="this.src='https://placehold.co/400x320/fce4ec/880e4f?text=Sakshi+Photo+2'" />
-          <div class="photo-caption">यादगार पल ✨</div>
-        </div>
-        <div class="photo-slot">
-          <img id="photo-3" src="IMG_20261204_133010.jpg" alt="Sakshi Memory 3" onerror="this.src='https://placehold.co/400x320/f8bbd0/880e4f?text=Birthday+Vibes'" />
-          <div class="photo-caption">Birthday Celebrations 🎂</div>
-        </div>
-        <div class="photo-slot">
-          <img id="photo-4" src="IMG_20261204_133043.jpg" alt="Sakshi Memory 4" onerror="this.src='https://placehold.co/400x320/ffd1e3/880e4f?text=Special+Moment'" />
-          <div class="photo-caption">खास लम्हा 💖</div>
-        </div>
       </div>
     </section>
 
@@ -606,7 +557,7 @@
   </div>
 
   <script>
-    // 0. Live Age Celebration Counter
+    // 0. Live Age Celebration Counter (14 December 2007)
     let SAKSHI_BIRTHDAY = '2007-12-14';
 
     const hindiMonths = [
@@ -754,26 +705,48 @@
       launchConfetti(140);
     }
 
-    // 4A. Energetic DJ Beat
+    // 4A. High-Energy DJ Party Song (Punchy Kick + Sub Bass + Clap + Club Lead)
     let djCtx = null;
     let djPlaying = false;
     let djStep = 0;
     let djTimer = null;
 
-    const synthPattern = [
-      523.25, 0, 659.25, 783.99,
-      587.33, 0, 783.99, 880.00,
-      659.25, 0, 783.99, 1046.50,
-      783.99, 659.25, 587.33, 523.25
+    // 16-step club/DJ lead pattern (in Hz; 0 = rest)
+    const djLeadNotes = [
+      587.33, 587.33, 783.99, 880.00,
+      987.77, 880.00, 783.99, 659.25,
+      587.33, 783.99, 880.00, 1174.66,
+      987.77, 880.00, 783.99, 659.25
     ];
 
-    function playKick(time) {
+    const djBassNotes = [
+      146.83, 146.83, 196.00, 196.00,
+      220.00, 220.00, 164.81, 164.81,
+      146.83, 146.83, 220.00, 220.00,
+      246.94, 220.00, 196.00, 164.81
+    ];
+
+    function triggerDjKick(time) {
       const osc = djCtx.createOscillator();
       const gain = djCtx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(145, time);
-      osc.frequency.exponentialRampToValueAtTime(42, time + 0.14);
-      gain.gain.setValueAtTime(0.35, time);
+      osc.frequency.setValueAtTime(165, time);
+      osc.frequency.exponentialRampToValueAtTime(38, time + 0.14);
+      gain.gain.setValueAtTime(0.45, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.17);
+      osc.connect(gain);
+      gain.connect(djCtx.destination);
+      osc.start(time);
+      osc.stop(time + 0.18);
+    }
+
+    function triggerDjBass(time, freq) {
+      if (!freq) return;
+      const osc = djCtx.createOscillator();
+      const gain = djCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, time);
+      gain.gain.setValueAtTime(0.22, time);
       gain.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
       osc.connect(gain);
       gain.connect(djCtx.destination);
@@ -781,112 +754,124 @@
       osc.stop(time + 0.17);
     }
 
-    function playHat(time, accent = false) {
-      const bufferSize = Math.floor(djCtx.sampleRate * 0.05);
-      const buffer = djCtx.createBuffer(1, bufferSize, djCtx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = Math.random() * 2 - 1;
+    function triggerDjClap(time) {
+      const len = Math.floor(djCtx.sampleRate * 0.08);
+      const buf = djCtx.createBuffer(1, len, djCtx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
       }
-      const noise = djCtx.createBufferSource();
-      noise.buffer = buffer;
+      const src = djCtx.createBufferSource();
+      src.buffer = buf;
 
-      const filter = djCtx.createBiquadFilter();
-      filter.type = 'highpass';
-      filter.frequency.value = accent ? 6500 : 8000;
+      const bp = djCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1800;
+      bp.Q.value = 1.4;
 
       const gain = djCtx.createGain();
-      gain.gain.setValueAtTime(accent ? 0.12 : 0.06, time);
-      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.05);
+      gain.gain.setValueAtTime(0.22, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.08);
 
-      noise.connect(filter);
-      filter.connect(gain);
+      src.connect(bp);
+      bp.connect(gain);
       gain.connect(djCtx.destination);
-      noise.start(time);
+      src.start(time);
     }
 
-    function playSynth(time, freq) {
+    function triggerDjLead(time, freq) {
       if (!freq) return;
-      const osc = djCtx.createOscillator();
-      const gain = djCtx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(freq, time);
-
+      const osc1 = djCtx.createOscillator();
+      const osc2 = djCtx.createOscillator();
       const filter = djCtx.createBiquadFilter();
+      const gain = djCtx.createGain();
+
+      osc1.type = 'sawtooth';
+      osc2.type = 'square';
+      osc1.frequency.setValueAtTime(freq, time);
+      osc2.frequency.setValueAtTime(freq * 1.006, time);
+
       filter.type = 'lowpass';
-      filter.frequency.value = 2200;
+      filter.frequency.setValueAtTime(2800, time);
 
-      gain.gain.setValueAtTime(0.08, time);
-      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.18);
+      gain.gain.setValueAtTime(0.085, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
 
-      osc.connect(filter);
+      osc1.connect(filter);
+      osc2.connect(filter);
       filter.connect(gain);
       gain.connect(djCtx.destination);
-      osc.start(time);
-      osc.stop(time + 0.19);
+
+      osc1.start(time);
+      osc2.start(time);
+      osc1.stop(time + 0.17);
+      osc2.stop(time + 0.17);
     }
 
-    function stopDjBeat() {
+    function stopDjPartySong() {
       djPlaying = false;
       clearTimeout(djTimer);
-      document.getElementById('dj-beat-btn').textContent = '🎧 DJ Beat चलाएं';
+      document.getElementById('dj-btn').textContent = '🎧 DJ सॉन्ग चलाएं';
     }
 
-    function toggleDjBeat() {
-      const btn = document.getElementById('dj-beat-btn');
+    function toggleDjPartySong() {
+      const btn = document.getElementById('dj-btn');
       const note = document.getElementById('music-note');
+
       if (djPlaying) {
-        stopDjBeat();
+        stopDjPartySong();
         note.style.display = 'none';
         return;
       }
-      const audio = document.getElementById('dj-song-audio');
-      audio.pause();
-      document.getElementById('song-btn').textContent = '🎶 DJ गाना (MP3)';
+
+      const mp3 = document.getElementById('dj-mp3-audio');
+      mp3.pause();
+      document.getElementById('mp3-btn').textContent = '🎶 MP3 सॉन्ग';
 
       djCtx = djCtx || new (window.AudioContext || window.webkitAudioContext)();
       if (djCtx.state === 'suspended') djCtx.resume();
 
       djPlaying = true;
-      btn.textContent = '⏹️ DJ Beat रोकें';
+      btn.textContent = '⏹️ DJ सॉन्ग रोकें';
       note.style.display = 'block';
-      note.textContent = '🎧 DJ Party Beat ऑन है!';
+      note.textContent = '🎧 DJ Party Song ऑन है! Party mode for Sakshi! 🎉';
 
-      const stepMs = 155;
-      function tick() {
+      const stepIntervalMs = 150;
+      function loopStep() {
         if (!djPlaying) return;
         const now = djCtx.currentTime;
-        if (djStep % 4 === 0) playKick(now);
-        playHat(now, djStep % 4 === 2);
-        playSynth(now, synthPattern[djStep % synthPattern.length]);
+        if (djStep % 4 === 0) triggerDjKick(now);
+        if (djStep % 8 === 4) triggerDjClap(now);
+        triggerDjBass(now, djBassNotes[djStep % djBassNotes.length]);
+        triggerDjLead(now, djLeadNotes[djStep % djLeadNotes.length]);
         djStep++;
-        djTimer = setTimeout(tick, stepMs);
+        djTimer = setTimeout(loopStep, stepIntervalMs);
       }
-      tick();
+      loopStep();
     }
 
-    // 4B. Custom MP3 Song ("dj-song.mp3")
-    function toggleCustomSong() {
-      const audio = document.getElementById('dj-song-audio');
-      const btn = document.getElementById('song-btn');
+    // 4B. Optional Custom MP3 File ("dj-song.mp3")
+    function toggleCustomMp3() {
+      const mp3 = document.getElementById('dj-mp3-audio');
+      const btn = document.getElementById('mp3-btn');
       const note = document.getElementById('music-note');
 
-      if (!audio.paused) {
-        audio.pause();
-        btn.textContent = '🎶 DJ गाना (MP3)';
+      if (!mp3.paused) {
+        mp3.pause();
+        btn.textContent = '🎶 MP3 सॉन्ग';
         note.style.display = 'none';
         return;
       }
 
-      stopDjBeat();
-      audio.play().then(() => {
-        btn.textContent = '⏸️ गाना रोकें';
+      stopDjPartySong();
+      mp3.play().then(() => {
+        btn.textContent = '⏸️ सॉन्ग रोकें';
         note.style.display = 'block';
-        note.textContent = '🎶 आपका DJ गाना (dj-song.mp3) बज रहा है!';
+        note.textContent = '🎶 आपका MP3 गाना (dj-song.mp3) बज रहा है!';
       }).catch(() => {
         note.style.display = 'block';
         note.textContent =
-          '💡 अपना MP3 गाना चलाने के लिए repository में "dj-song.mp3" नाम से फ़ाइल अपलोड करें।';
+          '💡 अपना MP3 गाना चलाने के लिए repository में "dj-song.mp3" नाम से फ़ाइल अपलोड करें (या ऊपर "🎧 DJ सॉन्ग चलाएं" दबाएँ)।';
       });
     }
 
