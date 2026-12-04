@@ -17,10 +17,13 @@
     body {
       margin: 0;
       min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 45%, #fbc2eb 100%);
       color: #2b2b2b;
-      padding: 28px 16px 70px;
+      padding: 20px 14px;
       overflow-x: hidden;
       position: relative;
     }
@@ -55,80 +58,108 @@
       z-index: 50;
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
+    .stage-wrap {
+      max-width: 620px;
+      width: 100%;
       position: relative;
       z-index: 2;
     }
 
-    .card {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border-radius: 28px;
-      padding: 32px 24px;
-      box-shadow: 0 22px 50px rgba(136, 14, 79, 0.22);
-      margin-bottom: 22px;
-      animation: popIn 0.65s ease-out;
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      font-size: 0.92rem;
     }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      border: none;
+      padding: 0;
+      box-shadow: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .dot.active {
+      background: #fff;
+      transform: scale(1.35);
     }
 
-    .hero {
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 32px 22px;
+      box-shadow: 0 22px 50px rgba(136, 14, 79, 0.25);
+      animation: cardIn 0.35s ease-out;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateX(18px) scale(0.98); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .step-screen {
+      display: none;
       text-align: center;
     }
+    .step-screen.active {
+      display: block;
+    }
+
     .badge {
       display: inline-block;
       background: #ffe3ec;
       color: var(--deep);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
-    .hero-emoji {
+    .big-emoji {
       font-size: 3.4rem;
-      animation: float 2.6s ease-in-out infinite;
+      margin-bottom: 8px;
+      animation: float 2.5s ease-in-out infinite;
     }
     @keyframes float {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
     }
     h1 {
-      margin: 8px 0 10px;
-      font-size: clamp(2rem, 5vw, 2.8rem);
+      margin: 6px 0 10px;
+      font-size: clamp(1.9rem, 5vw, 2.6rem);
       color: var(--pink);
     }
     h2 {
-      margin: 0 0 14px;
-      font-size: 1.35rem;
+      margin: 6px 0 14px;
+      font-size: 1.4rem;
       color: var(--deep);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
     p {
       line-height: 1.7;
       margin: 0 0 14px;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
     }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 18px;
-    }
     button {
       background: linear-gradient(45deg, var(--pink), var(--hot-pink));
       color: #fff;
       border: none;
       padding: 12px 20px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
       border-radius: 999px;
       cursor: pointer;
@@ -146,19 +177,36 @@
       box-shadow: none;
     }
 
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #fce4ec;
+    }
+    .extra-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
     .music-note {
       margin-top: 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--deep);
       background: #fff0f6;
       border: 1px solid #f8bbd0;
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-radius: 14px;
       display: none;
     }
 
-    /* Live Age Celebration Counter */
+    /* Live Age Counter */
     .dob-highlight {
       display: inline-block;
       background: #fff0f6;
@@ -167,427 +215,427 @@
       font-weight: 700;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       margin-bottom: 10px;
     }
     .age-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 12px;
-    }
-    @media (min-width: 560px) {
-      .age-grid {
-        grid-template-columns: repeat(6, 1fr);
-      }
+      gap: 10px;
+      margin-top: 10px;
     }
     .age-box {
       background: linear-gradient(145deg, #fff0f6, #ffe4ee);
       border: 1px solid #f8bbd0;
-      border-radius: 18px;
-      padding: 14px 8px;
+      border-radius: 16px;
+      padding: 12px 6px;
       text-align: center;
     }
     .age-num {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--pink);
-      line-height: 1.2;
       font-variant-numeric: tabular-nums;
     }
     .age-label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--deep);
       font-weight: 600;
-      margin-top: 4px;
+      margin-top: 2px;
     }
     .stats-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
     }
     .stat-pill {
       background: #fff9fb;
       border: 1px dashed #f48fb1;
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 0.88rem;
       color: #4a0024;
-      text-align: center;
       font-weight: 600;
     }
-    .dob-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid #fce4ec;
-      font-size: 0.9rem;
-    }
-    .dob-row input[type="date"] {
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1px solid #f48fb1;
-      font-family: inherit;
-      color: var(--deep);
-      background: #fff;
-    }
 
+    /* Shayari */
     .shayari-box {
       background: linear-gradient(135deg, #fff0f6, #fce4ec);
       border-left: 5px solid var(--pink);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 20px 18px;
       font-style: italic;
       color: #560027;
-      line-height: 1.8;
+      line-height: 1.85;
       font-size: 1.08rem;
     }
 
-    /* Name Acrostic */
-    .acrostic-grid {
+    /* Tap-to-reveal Name Letters */
+    .acro-tap-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
     }
-    .acro-item {
+    @media (min-width: 500px) {
+      .acro-tap-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .tap-tile {
       background: var(--soft-bg);
-      border: 1px solid #f8bbd0;
+      border: 1.5px solid #f48fb1;
       border-radius: 16px;
-      padding: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .letter {
+    .tap-tile:hover {
+      transform: translateY(-2px);
+    }
+    .tap-tile.revealed {
+      background: #ffe3ec;
+      border-color: var(--pink);
+    }
+    .letter-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: var(--pink);
       color: #fff;
       font-weight: 700;
       margin-bottom: 6px;
     }
+    .tap-hint {
+      font-size: 0.82rem;
+      color: var(--deep);
+      font-weight: 600;
+    }
+    .tap-meaning {
+      display: none;
+      font-size: 0.9rem;
+      color: #3b001c;
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+    .tap-tile.revealed .tap-hint {
+      display: none;
+    }
+    .tap-tile.revealed .tap-meaning {
+      display: block;
+    }
 
-    /* Reasons / Memories */
+    /* Reasons */
     .reasons-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      text-align: left;
     }
     .reason-card {
       background: #fff9fb;
       border: 1px dashed #f48fb1;
       border-radius: 16px;
-      padding: 14px;
-      font-size: 0.98rem;
+      padding: 13px;
+      font-size: 0.95rem;
     }
 
-    /* Interactive Cake */
+    /* Cake */
     .cake-stage {
-      text-align: center;
-      padding: 16px;
+      padding: 14px;
       background: #fff5f8;
       border-radius: 20px;
     }
     .cake-visual {
       font-size: 4rem;
-      transition: transform 0.3s ease;
+      cursor: pointer;
+      display: inline-block;
     }
     .cake-status {
       margin-top: 10px;
       font-weight: 700;
       color: var(--deep);
-      min-height: 28px;
     }
 
-    /* Surprise Boxes */
-    .surprise-output {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 16px;
-      background: #fff0f6;
-      border: 1px solid #f48fb1;
-      color: var(--deep);
-      font-weight: 600;
-      display: none;
-    }
+    /* Lockers & Random Surprise */
     .locker-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
     }
     .locker-box {
       background: linear-gradient(135deg, #fce4ec, #f8bbd0);
-      border-radius: 18px;
-      padding: 16px;
-      text-align: center;
+      border-radius: 16px;
+      padding: 14px 10px;
       cursor: pointer;
-      transition: transform 0.2s ease;
       border: 2px solid transparent;
+      transition: transform 0.2s ease;
     }
     .locker-box:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--pink);
     }
     .locker-title {
       font-weight: 700;
       color: var(--deep);
-      margin-bottom: 6px;
+      font-size: 0.95rem;
     }
     .locker-secret {
       display: none;
-      font-size: 0.95rem;
-      color: #3b001c;
       margin-top: 8px;
-      background: rgba(255, 255, 255, 0.8);
-      padding: 10px;
-      border-radius: 12px;
+      font-size: 0.88rem;
+      color: #3b001c;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px;
+      border-radius: 10px;
+      line-height: 1.45;
     }
-
-    .footer-note {
-      text-align: center;
-      color: #fff;
+    .surprise-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #fff0f6;
+      border: 1px solid #f48fb1;
+      color: var(--deep);
       font-weight: 600;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-      margin-top: 16px;
     }
   </style>
 </head>
 <body>
   <canvas id="confetti-canvas"></canvas>
-
-  <!-- Floating Balloons -->
   <div class="balloons" id="balloons"></div>
 
-  <div class="container">
-    <!-- Hero Card -->
-    <section class="card hero">
-      <div class="badge">✨ SPECIAL BIRTHDAY EDITION • 14 DECEMBER ✨</div>
-      <div class="hero-emoji">🎂🎧💖</div>
-      <h1>Happy Birthday, Sakshi!</h1>
-      <p>
-        जन्मदिन की अनंत शुभकामनाएँ, साक्षी! 🌟<br />
-        भगवान करे तुम्हारा यह नया साल ढेर सारी खुशियों, कामयाबी, अच्छी सेहत और प्यारी मुस्कानों से जगमगाता रहे।
-      </p>
+  <div class="stage-wrap">
+    <div class="top-bar">
+      <span id="step-counter">सरप्राइज़ 1 / 7</span>
+      <div class="dots" id="dots-container"></div>
+      <span>14 Dec 💖</span>
+    </div>
 
-      <div class="btn-row">
-        <button onclick="triggerSurpriseAndConfetti()">सरप्राइज़ खोलें + Confetti 🎊</button>
-        <button class="secondary" onclick="toggleDjPartySong()" id="dj-btn">🎧 DJ सॉन्ग चलाएं</button>
-        <button class="secondary" onclick="toggleCustomMp3()" id="mp3-btn">🎶 MP3 सॉन्ग</button>
-        <button class="secondary" onclick="launchConfetti(140)">✨ Confetti Blast</button>
-      </div>
-
-      <audio id="dj-mp3-audio" preload="none">
-        <source src="dj-song.mp3" type="audio/mpeg" />
-      </audio>
-
-      <div class="music-note" id="music-note"></div>
-
-      <div class="surprise-output" id="main-surprise">
-        🎁 <strong>Grand Birthday Wish:</strong> साक्षी, तुम जितनी प्यारी और खास हो, तुम्हारी दुनिया भी उतनी ही खूबसूरत और खुशनुमा हो। हर दिन एक नया तोहफ़ा लेकर आए! 💖🥳
-      </div>
-    </section>
-
-    <!-- Live Age Celebration Counter -->
-    <section class="card">
-      <h2>⏳ लाइव एज सेलिब्रेशन काउंटर (Live Celebration)</h2>
-      <div class="dob-highlight" id="dob-display">🎂 जन्मतिथि: 14 दिसंबर 2007</div>
-      <p style="font-size: 0.98rem;">
-        साक्षी के इस खूबसूरत सफ़र का हर सेकंड — खुशियों और यादों से भरा हुआ:
-      </p>
-
-      <div class="age-grid">
-        <div class="age-box">
-          <div class="age-num" id="age-years">0</div>
-          <div class="age-label">साल</div>
-        </div>
-        <div class="age-box">
-          <div class="age-num" id="age-months">0</div>
-          <div class="age-label">महीने</div>
-        </div>
-        <div class="age-box">
-          <div class="age-num" id="age-days">0</div>
-          <div class="age-label">दिन</div>
-        </div>
-        <div class="age-box">
-          <div class="age-num" id="age-hours">00</div>
-          <div class="age-label">घंटे</div>
-        </div>
-        <div class="age-box">
-          <div class="age-num" id="age-minutes">00</div>
-          <div class="age-label">मिनट</div>
-        </div>
-        <div class="age-box">
-          <div class="age-num" id="age-seconds">00</div>
-          <div class="age-label">सेकंड</div>
-        </div>
-      </div>
-
-      <div class="stats-strip">
-        <div class="stat-pill" id="total-days-pill">🗓️ कुल दिन: --</div>
-        <div class="stat-pill" id="total-hours-pill">⏰ कुल घंटे: --</div>
-        <div class="stat-pill" id="next-bday-pill">🎂 अगला जन्मदिन: --</div>
-      </div>
-
-      <div class="dob-row">
-        <span>📅 जन्मतिथि बदलकर देखें:</span>
-        <input type="date" id="dob-input" value="2007-12-14" onchange="updateDobFromInput(this.value)" />
-      </div>
-    </section>
-
-    <!-- Shayari Card -->
-    <section class="card">
-      <h2>💌 दिल से एक प्यारी सी शायरी</h2>
-      <div class="shayari-box">
-        फूलों की तरह खिलती रहे ज़िंदगी तुम्हारी,<br />
-        हर सुबह लाए नई खुशियों की सवारी।<br />
-        मुस्कराती रहो यूँ ही सदा बेफिक्र होकर,<br />
-        जन्मदिन मुबारक हो, साक्षी प्यारी! 🌸🎂✨
-      </div>
-    </section>
-
-    <!-- Name Acrostic Card -->
-    <section class="card">
-      <h2>🔤 S-A-K-S-H-I — तुम्हारे नाम के हर अक्षर से दुआ</h2>
-      <div class="acrostic-grid">
-        <div class="acro-item">
-          <div class="letter">S</div>
-          <div><strong>Smile:</strong> तुम्हारी प्यारी मुस्कान हमेशा यूँ ही चमकती रहे।</div>
-        </div>
-        <div class="acro-item">
-          <div class="letter">A</div>
-          <div><strong>Adventure:</strong> ज़िंदगी के हर नए सफ़र में ढेर सारी मस्ती और सीख मिले।</div>
-        </div>
-        <div class="acro-item">
-          <div class="letter">K</div>
-          <div><strong>Kindness:</strong> तुम्हारा दिल हमेशा इतना ही अच्छा और सच्चा रहे।</div>
-        </div>
-        <div class="acro-item">
-          <div class="letter">S</div>
-          <div><strong>Success:</strong> जो भी सपना देखो, वो पूरे आत्मविश्वास से पूरा हो।</div>
-        </div>
-        <div class="acro-item">
-          <div class="letter">H</div>
-          <div><strong>Happiness:</strong> हर दिन, हर पल बस खुशियों की वजहें मिलें।</div>
-        </div>
-        <div class="acro-item">
-          <div class="letter">I</div>
-          <div><strong>Inspiration:</strong> तुम अपने अंदाज़ से सबको खुश रखती रहो।</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Special Reasons / Memories -->
-    <section class="card">
-      <h2>🌟 कुछ खास बातें जो तुम्हें अलग बनाती हैं</h2>
-      <div class="reasons-list">
-        <div class="reason-card">😊 <strong>प्यारी मुस्कान:</strong> माहौल को पल भर में हल्का और खुशनुमा बना देती है।</div>
-        <div class="reason-card">🌈 <strong>पॉजिटिव वाइब्स:</strong> तुम्हारे साथ होने से एक अलग ही सुकून और ऊर्जा मिलती है।</div>
-        <div class="reason-card">💫 <strong>सपनों की उड़ान:</strong> अपने लक्ष्यों को लेकर तुम्हारी सोच हमेशा प्रेरित करती है।</div>
-        <div class="reason-card">🎁 <strong>खास अंदाज़:</strong> छोटी-छोटी बातों में भी खुशी ढूँढ लेना तुम्हारी सबसे बड़ी खूबी है।</div>
-      </div>
-    </section>
-
-    <!-- Interactive Cake & Candle -->
-    <section class="card">
-      <h2>🕯️ विश मांगो और केक सेलिब्रेट करो!</h2>
-      <div class="cake-stage">
-        <div class="cake-visual" id="cake-icon">🎂🕯️</div>
-        <p style="margin-top: 8px; font-size: 0.98rem;">
-          आँखें बंद करके अपनी सबसे प्यारी विश मांगो, और नीचे दिया बटन दबाओ!
+    <div class="card">
+      <!-- STEP 1: Welcome & DJ -->
+      <div class="step-screen active" data-step="0">
+        <div class="badge">✨ TAP TO UNLOCK EVERY SURPRISE ✨</div>
+        <div class="big-emoji">🎂🎧💖</div>
+        <h1>Happy Birthday, Sakshi!</h1>
+        <p>
+          जन्मदिन की ढेर सारी शुभकामनाएँ, साक्षी! 🌟<br />
+          नीचे बटन दबाते जाइए और एक-एक करके हर बर्थडे सरप्राइज़ खोलते जाइए!
         </p>
-        <div class="btn-row">
-          <button onclick="blowCandle()">मोमबत्ती बुझाएँ & Wish करें 🌬️</button>
-          <button class="secondary" onclick="relightCandle()">फिर से मोमबत्ती जलाएँ 🔥</button>
+
+        <div class="extra-row">
+          <button class="secondary" onclick="toggleDjPartySong()" id="dj-btn">🎧 DJ सॉन्ग चलाएं</button>
+          <button class="secondary" onclick="toggleCustomMp3()" id="mp3-btn">🎶 MP3 सॉन्ग</button>
+          <button class="secondary" onclick="launchConfetti(120)">🎊 Confetti</button>
         </div>
-        <div class="cake-status" id="cake-status">मोमबत्ती जल रही है — अपनी विश सोच लीजिए! ✨</div>
-      </div>
-    </section>
 
-    <!-- Multi-Surprise Generator -->
-    <section class="card">
-      <h2>🎲 अनलिमिटेड सरप्राइज़ मैसेज जनरेटर</h2>
-      <p>हर क्लिक पर साक्षी के लिए एक नया खास संदेश या मज़ेदार आशीर्वाद खुलेगा:</p>
-      <div class="btn-row">
-        <button onclick="nextSurprise()">अगला सरप्राइज़ देखें 🎀</button>
+        <audio id="dj-mp3-audio" preload="none">
+          <source src="dj-song.mp3" type="audio/mpeg" />
+        </audio>
+        <div class="music-note" id="music-note"></div>
       </div>
-      <div class="surprise-output" id="random-surprise" style="display: block;">
-        ✨ आज का दिन सिर्फ तुम्हारा है, साक्षी — कोई टेंशन नहीं, बस ढेर सारी खुशियां और केक! 🍰
-      </div>
-    </section>
 
-    <!-- Secret Surprise Lockers -->
-    <section class="card">
-      <h2>🔐 सीक्रेट सरप्राइज़ बॉक्सेस (क्लिक करके खोलें)</h2>
-      <div class="locker-grid">
-        <div class="locker-box" onclick="openBox(this)">
-          <div class="locker-title">🎁 बॉक्स #1: जब उदास हो</div>
-          <div style="font-size: 0.88rem;">क्लिक करें</div>
-          <div class="locker-secret">
-            याद रखना, तुम बहुत मजबूत और प्यारी हो। बादल कितने भी घने हों, सूरज फिर चमकता ही है! ☀️💖
+      <!-- STEP 2: Live Age Counter (14 Dec 2007) -->
+      <div class="step-screen" data-step="1">
+        <div class="badge">⏳ LIVE CELEBRATION COUNTER</div>
+        <h2>साक्षी का खूबसूरत सफ़र</h2>
+        <div class="dob-highlight">🎂 जन्मतिथि: 14 दिसंबर 2007</div>
+
+        <div class="age-grid">
+          <div class="age-box">
+            <div class="age-num" id="age-years">0</div>
+            <div class="age-label">साल</div>
+          </div>
+          <div class="age-box">
+            <div class="age-num" id="age-months">0</div>
+            <div class="age-label">महीने</div>
+          </div>
+          <div class="age-box">
+            <div class="age-num" id="age-days">0</div>
+            <div class="age-label">दिन</div>
+          </div>
+          <div class="age-box">
+            <div class="age-num" id="age-hours">00</div>
+            <div class="age-label">घंटे</div>
+          </div>
+          <div class="age-box">
+            <div class="age-num" id="age-minutes">00</div>
+            <div class="age-label">मिनट</div>
+          </div>
+          <div class="age-box">
+            <div class="age-num" id="age-seconds">00</div>
+            <div class="age-label">सेकंड</div>
           </div>
         </div>
-        <div class="locker-box" onclick="openBox(this)">
-          <div class="locker-title">👑 बॉक्स #2: बर्थडे क्वीन नोट</div>
-          <div style="font-size: 0.88rem;">क्लिक करें</div>
-          <div class="locker-secret">
-            आज पूरे दिन का "Birthday VIP Pass" तुम्हारे पास है — जो मन करे वो करो! 🎉👑
-          </div>
+
+        <div class="stats-strip">
+          <div class="stat-pill" id="total-days-pill">🗓️ कुल दिन: --</div>
+          <div class="stat-pill" id="total-hours-pill">⏰ कुल घंटे: --</div>
+          <div class="stat-pill" id="next-bday-pill">🎂 अगला जन्मदिन: --</div>
         </div>
-        <div class="locker-box" onclick="openBox(this)">
-          <div class="locker-title">🌠 बॉक्स #3: आने वाले साल की दुआ</div>
-          <div style="font-size: 0.88rem;">क्लिक करें</div>
-          <div class="locker-secret">
-            यह नया साल तुम्हारे जीवन में शानदार मौके, नए दोस्त और यादगार लम्हे लेकर आए! 🌟🥂
+      </div>
+
+      <!-- STEP 3: Shayari -->
+      <div class="step-screen" data-step="2">
+        <div class="badge">💌 दिल से दुआ</div>
+        <h2>एक प्यारी सी शायरी</h2>
+        <div class="shayari-box">
+          फूलों की तरह खिलती रहे ज़िंदगी तुम्हारी,<br />
+          हर सुबह लाए नई खुशियों की सवारी।<br />
+          मुस्कराती रहो यूँ ही सदा बेफिक्र होकर,<br />
+          जन्मदिन मुबारक हो, साक्षी प्यारी! 🌸🎂✨
+        </div>
+      </div>
+
+      <!-- STEP 4: Tap-to-reveal SAKSHI -->
+      <div class="step-screen" data-step="3">
+        <div class="badge">🔤 हर अक्षर पर टैप करें</div>
+        <h2>S-A-K-S-H-I सरप्राइज़</h2>
+        <p style="font-size: 0.94rem;">किसी भी अक्षर पर टैप करके उसके पीछे छिपी दुआ पढ़ें:</p>
+        <div class="acro-tap-grid">
+          <div class="tap-tile" onclick="this.classList.toggle('revealed')">
+            <div class="letter-badge">S</div>
+            <div class="tap-hint">टैप करें ✨</div>
+            <div class="tap-meaning"><strong>Smile:</strong> तुम्हारी मुस्कान हमेशा चमकती रहे।</div>
+          </div>
+          <div class="tap-tile" onclick="this.classList.toggle('revealed')">
+            <div class="letter-badge">A</div>
+            <div class="tap-hint">टैप करें ✨</div>
+            <div class="tap-meaning"><strong>Adventure:</strong> हर नए सफ़र में ढेर सारी मस्ती मिले।</div>
+          </div>
+          <div class="tap-tile" onclick="this.classList.toggle('revealed')">
+            <div class="letter-badge">K</div>
+            <div class="tap-hint">टैप करें ✨</div>
+            <div class="tap-meaning"><strong>Kindness:</strong> तुम्हारा दिल हमेशा इतना ही अच्छा रहे।</div>
+          </div>
+          <div class="tap-tile" onclick="this.classList.toggle('revealed')">
+            <div class="letter-badge">S</div>
+            <div class="tap-hint">टैप करें ✨</div>
+            <div class="tap-meaning"><strong>Success:</strong> हर सपना पूरे आत्मविश्वास से पूरा हो।</div>
+          </div>
+          <div class="tap-tile" onclick="this.classList.toggle('revealed')">
+            <div class="letter-badge">H</div>
+            <div class="tap-hint">टैप करें ✨</div>
+            <div class="tap-meaning"><strong>Happiness:</strong> हर दिन बस खुशियों की वजहें मिलें।</div>
+          </div>
+          <div class="tap-tile" onclick="this.classList.toggle('revealed')">
+            <div class="letter-badge">I</div>
+            <div class="tap-hint">टैप करें ✨</div>
+            <div class="tap-meaning"><strong>Inspiration:</strong> तुम सबको ऐसे ही खुश रखती रहो।</div>
           </div>
         </div>
       </div>
-    </section>
 
-    <div class="footer-note">
-      Made with ❤️ & lots of good wishes for Sakshi! 🎈🎉
+      <!-- STEP 5: Special Reasons -->
+      <div class="step-screen" data-step="4">
+        <div class="badge">🌟 खास बातें</div>
+        <h2>तुम्हें खास बनाने वाली बातें</h2>
+        <div class="reasons-list">
+          <div class="reason-card">😊 <strong>प्यारी मुस्कान:</strong> माहौल को पल भर में खुशनुमा बना देती है।</div>
+          <div class="reason-card">🌈 <strong>पॉजिटिव वाइब्स:</strong> तुम्हारे साथ से एक अलग ही सुकून मिलता है।</div>
+          <div class="reason-card">💫 <strong>सपनों की उड़ान:</strong> अपने लक्ष्यों को लेकर सोच हमेशा प्रेरित करती है।</div>
+          <div class="reason-card">🎁 <strong>खास अंदाज़:</strong> छोटी बातों में भी खुशी ढूँढ लेना तुम्हारी खूबी है।</div>
+        </div>
+      </div>
+
+      <!-- STEP 6: Cake & Candle -->
+      <div class="step-screen" data-step="5">
+        <div class="badge">🕯️ बर्थडे विश</div>
+        <h2>विश मांगो और मोमबत्ती बुझाओ!</h2>
+        <div class="cake-stage">
+          <div class="cake-visual" id="cake-icon" onclick="blowCandle()">🎂🕯️</div>
+          <p style="margin-top: 8px; font-size: 0.96rem;">केक या नीचे वाले बटन पर टैप करके विश मांगें:</p>
+          <div class="extra-row">
+            <button onclick="blowCandle()">मोमबत्ती बुझाएँ 🌬️</button>
+            <button class="secondary" onclick="relightCandle()">फिर जलाएँ 🔥</button>
+          </div>
+          <div class="cake-status" id="cake-status">मोमबत्ती जल रही है — अपनी विश सोच लीजिए! ✨</div>
+        </div>
+      </div>
+
+      <!-- STEP 7: Secret Boxes & Random Wish -->
+      <div class="step-screen" data-step="6">
+        <div class="badge">🎁 फ़ाइनल सरप्राइज़</div>
+        <h2>सीक्रेट बॉक्सेस और विशेज़</h2>
+        <div class="locker-grid">
+          <div class="locker-box" onclick="openBox(this)">
+            <div class="locker-title">🎁 बॉक्स #1</div>
+            <div class="locker-secret">याद रखना, तुम बहुत प्यारी हो। सूरज हमेशा चमकता है! ☀️💖</div>
+          </div>
+          <div class="locker-box" onclick="openBox(this)">
+            <div class="locker-title">👑 बॉक्स #2</div>
+            <div class="locker-secret">आज पूरे दिन का Birthday VIP Pass तुम्हारा है! 🎉👑</div>
+          </div>
+          <div class="locker-box" onclick="openBox(this)">
+            <div class="locker-title">🌠 बॉक्स #3</div>
+            <div class="locker-secret">यह नया साल ढेर सारी खुशियां और शानदार मौके लाए! 🌟🥂</div>
+          </div>
+        </div>
+
+        <div class="surprise-box" id="random-surprise">
+          🌸 साक्षी, जन्मदिन की ढेर सारी शुभकामनाएँ! हमेशा मुस्कुराती रहो! 💖
+        </div>
+        <div class="extra-row">
+          <button class="secondary" onclick="nextSurprise()">एक और सरप्राइज़ विश 🎲</button>
+        </div>
+      </div>
+
+      <!-- Step Navigation -->
+      <div class="nav-row">
+        <button class="secondary" onclick="prevStep()" id="prev-btn">⬅️ पिछला</button>
+        <button onclick="nextStep()" id="next-btn">अगला सरप्राइज़ खोलें ➡️</button>
+      </div>
     </div>
   </div>
 
   <script>
-    // 0. Live Age Celebration Counter (14 December 2007)
-    let SAKSHI_BIRTHDAY = '2007-12-14';
+    // Stepper Logic
+    const totalSteps = 7;
+    let currentStep = 0;
 
-    const hindiMonths = [
-      'जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून',
-      'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'
-    ];
-
-    function formatHindiDate(dateObj) {
-      return `${dateObj.getDate()} ${hindiMonths[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+    const screens = document.querySelectorAll('.step-screen');
+    const dotsContainer = document.getElementById('dots-container');
+    for (let i = 0; i < totalSteps; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Step ${i + 1}`);
+      dot.onclick = () => goToStep(i);
+      dotsContainer.appendChild(dot);
     }
 
-    function updateDobFromInput(val) {
-      if (val) {
-        SAKSHI_BIRTHDAY = val;
-        updateLiveAgeCounter();
-      }
+    function goToStep(idx) {
+      currentStep = ((idx % totalSteps) + totalSteps) % totalSteps;
+      screens.forEach((s, i) => s.classList.toggle('active', i === currentStep));
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentStep));
+      document.getElementById('step-counter').textContent = `सरप्राइज़ ${currentStep + 1} / ${totalSteps}`;
+      document.getElementById('next-btn').textContent =
+        currentStep === totalSteps - 1 ? 'फिर से शुरू करें 🔄' : 'अगला सरप्राइज़ खोलें ➡️';
+      launchConfetti(45);
     }
 
+    function nextStep() {
+      goToStep(currentStep + 1);
+    }
+    function prevStep() {
+      goToStep(currentStep - 1);
+    }
+
+    // Live Age Counter (14 December 2007)
+    const SAKSHI_BIRTHDAY = '2007-12-14';
     function pad2(n) {
       return String(Math.max(0, n)).padStart(2, '0');
     }
 
     function updateLiveAgeCounter() {
       const [y, m, d] = SAKSHI_BIRTHDAY.split('-').map(Number);
-      const birthDate = new Date(y, (m || 1) - 1, d || 1, 0, 0, 0);
+      const birthDate = new Date(y, m - 1, d, 0, 0, 0);
       const now = new Date();
-
       if (isNaN(birthDate.getTime()) || birthDate > now) return;
-
-      document.getElementById('dob-display').textContent = `🎂 जन्मतिथि: ${formatHindiDate(birthDate)}`;
 
       let years = now.getFullYear() - birthDate.getFullYear();
       let months = now.getMonth() - birthDate.getMonth();
@@ -595,8 +643,7 @@
 
       if (days < 0) {
         months -= 1;
-        const prevMonthLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-        days += prevMonthLastDay;
+        days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
       }
       if (months < 0) {
         years -= 1;
@@ -626,32 +673,30 @@
       const remMs = nextBday - now;
       const remDays = Math.floor(remMs / (1000 * 60 * 60 * 24));
       const remHours = Math.floor((remMs / (1000 * 60 * 60)) % 24);
-      const isTodayBday =
-        now.getMonth() === birthDate.getMonth() && now.getDate() === birthDate.getDate();
+      const isToday = now.getMonth() === birthDate.getMonth() && now.getDate() === birthDate.getDate();
 
-      document.getElementById('next-bday-pill').textContent = isTodayBday
+      document.getElementById('next-bday-pill').textContent = isToday
         ? '🎂 आज ही जन्मदिन है! 🎉'
         : `🎂 अगला जन्मदिन: ${remDays} दिन ${remHours} घंटे`;
     }
-
     updateLiveAgeCounter();
     setInterval(updateLiveAgeCounter, 1000);
 
-    // 1. Floating Balloons
+    // Balloons
     const balloonEmojis = ['🎈', '🩷', '🎀', '✨', '🥳', '💖'];
     const balloonsContainer = document.getElementById('balloons');
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 14; i++) {
       const b = document.createElement('div');
       b.className = 'balloon';
       b.textContent = balloonEmojis[i % balloonEmojis.length];
       b.style.left = Math.random() * 96 + '%';
       b.style.animationDuration = (7 + Math.random() * 7) + 's';
       b.style.animationDelay = (Math.random() * 6) + 's';
-      b.style.fontSize = (1.7 + Math.random() * 1.3) + 'rem';
+      b.style.fontSize = (1.7 + Math.random() * 1.2) + 'rem';
       balloonsContainer.appendChild(b);
     }
 
-    // 2. Confetti System
+    // Confetti
     const canvas = document.getElementById('confetti-canvas');
     const ctx = canvas.getContext('2d');
     let confettiPieces = [];
@@ -664,11 +709,11 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    function launchConfetti(count = 110) {
+    function launchConfetti(count = 90) {
       for (let i = 0; i < count; i++) {
         confettiPieces.push({
           x: Math.random() * canvas.width,
-          y: -20 - Math.random() * 120,
+          y: -20 - Math.random() * 100,
           w: 7 + Math.random() * 7,
           h: 5 + Math.random() * 6,
           color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
@@ -697,28 +742,20 @@
       requestAnimationFrame(updateConfetti);
     }
     updateConfetti();
-    setTimeout(() => launchConfetti(65), 400);
+    setTimeout(() => launchConfetti(55), 350);
 
-    // 3. Main Surprise Button
-    function triggerSurpriseAndConfetti() {
-      document.getElementById('main-surprise').style.display = 'block';
-      launchConfetti(140);
-    }
-
-    // 4A. High-Energy DJ Party Song (Punchy Kick + Sub Bass + Clap + Club Lead)
+    // DJ Party Song
     let djCtx = null;
     let djPlaying = false;
     let djStep = 0;
     let djTimer = null;
 
-    // 16-step club/DJ lead pattern (in Hz; 0 = rest)
     const djLeadNotes = [
       587.33, 587.33, 783.99, 880.00,
       987.77, 880.00, 783.99, 659.25,
       587.33, 783.99, 880.00, 1174.66,
       987.77, 880.00, 783.99, 659.25
     ];
-
     const djBassNotes = [
       146.83, 146.83, 196.00, 196.00,
       220.00, 220.00, 164.81, 164.81,
@@ -817,13 +854,11 @@
     function toggleDjPartySong() {
       const btn = document.getElementById('dj-btn');
       const note = document.getElementById('music-note');
-
       if (djPlaying) {
         stopDjPartySong();
         note.style.display = 'none';
         return;
       }
-
       const mp3 = document.getElementById('dj-mp3-audio');
       mp3.pause();
       document.getElementById('mp3-btn').textContent = '🎶 MP3 सॉन्ग';
@@ -834,9 +869,8 @@
       djPlaying = true;
       btn.textContent = '⏹️ DJ सॉन्ग रोकें';
       note.style.display = 'block';
-      note.textContent = '🎧 DJ Party Song ऑन है! Party mode for Sakshi! 🎉';
+      note.textContent = '🎧 DJ Party Song ऑन है!';
 
-      const stepIntervalMs = 150;
       function loopStep() {
         if (!djPlaying) return;
         const now = djCtx.currentTime;
@@ -845,12 +879,11 @@
         triggerDjBass(now, djBassNotes[djStep % djBassNotes.length]);
         triggerDjLead(now, djLeadNotes[djStep % djLeadNotes.length]);
         djStep++;
-        djTimer = setTimeout(loopStep, stepIntervalMs);
+        djTimer = setTimeout(loopStep, 150);
       }
       loopStep();
     }
 
-    // 4B. Optional Custom MP3 File ("dj-song.mp3")
     function toggleCustomMp3() {
       const mp3 = document.getElementById('dj-mp3-audio');
       const btn = document.getElementById('mp3-btn');
@@ -862,53 +895,45 @@
         note.style.display = 'none';
         return;
       }
-
       stopDjPartySong();
       mp3.play().then(() => {
         btn.textContent = '⏸️ सॉन्ग रोकें';
         note.style.display = 'block';
-        note.textContent = '🎶 आपका MP3 गाना (dj-song.mp3) बज रहा है!';
+        note.textContent = '🎶 आपका MP3 गाना बज रहा है!';
       }).catch(() => {
         note.style.display = 'block';
-        note.textContent =
-          '💡 अपना MP3 गाना चलाने के लिए repository में "dj-song.mp3" नाम से फ़ाइल अपलोड करें (या ऊपर "🎧 DJ सॉन्ग चलाएं" दबाएँ)।';
+        note.textContent = '💡 repository में "dj-song.mp3" डालकर चला सकते हैं, या "🎧 DJ सॉन्ग चलाएं" दबाएँ।';
       });
     }
 
-    // 5. Cake & Candle Actions
+    // Cake & Surprises
     function blowCandle() {
       document.getElementById('cake-icon').textContent = '🎂💨';
-      document.getElementById('cake-status').textContent = '🎉 मोमबत्ती बुझ गई! तुम्हारी प्यारी विश ज़रूर पूरी होगी, साक्षी! 💖';
-      launchConfetti(120);
+      document.getElementById('cake-status').textContent = '🎉 मोमबत्ती बुझ गई! तुम्हारी विश ज़रूर पूरी होगी, साक्षी! 💖';
+      launchConfetti(110);
     }
     function relightCandle() {
       document.getElementById('cake-icon').textContent = '🎂🕯️';
       document.getElementById('cake-status').textContent = 'मोमबत्ती फिर से जल गई — एक और विश मांग लो! ✨';
     }
 
-    // 6. Multi-Surprise Generator
     const surprises = [
-      '🌸 साक्षी, तुम्हारी मुस्कान इस पेज की सबसे खूबसूरत रोशनी है। हमेशा ऐसे ही चमकती रहो!',
-      '🍰 बर्थडे रूल #1: आज कैलोरीज़ की गिनती बिल्कुल मना है — केक और मिठाइयों का पूरा मज़ा लो!',
-      '🌟 दुआ है कि आने वाले हर दिन में तुम्हें तरक्की, सुकून और ढेर सारी वजहें मुस्कुराने की मिलें।',
-      '🎀 तुम जैसी प्यारी इंसान को जन्मदिन की एक नहीं, हज़ारों खुशियों वाली बधाई!',
-      '🚀 इस नए साल में तुम जो भी नया कदम उठाओ, वो तुम्हें तुम्हारे सपनों के और करीब ले जाए!'
+      '🌸 साक्षी, जन्मदिन की ढेर सारी शुभकामनाएँ! हमेशा मुस्कुराती रहो! 💖',
+      '🍰 बर्थडे रूल #1: आज केक और मिठाइयों का पूरा मज़ा लो!',
+      '🌟 दुआ है कि आने वाले हर दिन में तुम्हें तरक्की और ढेर सारी खुशियां मिलें।',
+      '🎀 तुम जैसी प्यारी इंसान को जन्मदिन की हज़ारों खुशियों वाली बधाई!'
     ];
-    let surpriseIdx = 0;
+    let sIdx = 0;
     function nextSurprise() {
-      surpriseIdx = (surpriseIdx + 1) % surprises.length;
-      const box = document.getElementById('random-surprise');
-      box.style.display = 'block';
-      box.textContent = surprises[surpriseIdx];
-      launchConfetti(60);
+      sIdx = (sIdx + 1) % surprises.length;
+      document.getElementById('random-surprise').textContent = surprises[sIdx];
+      launchConfetti(55);
     }
 
-    // 7. Secret Lockers
     function openBox(el) {
-      const secret = el.querySelector('.locker-secret');
-      const isOpen = secret.style.display === 'block';
-      secret.style.display = isOpen ? 'none' : 'block';
-      if (!isOpen) launchConfetti(50);
+      const sec = el.querySelector('.locker-secret');
+      sec.style.display = sec.style.display === 'block' ? 'none' : 'block';
+      launchConfetti(45);
     }
   </script>
 </body>
