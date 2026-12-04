@@ -146,6 +146,85 @@
       box-shadow: none;
     }
 
+    /* Live Age Celebration Counter */
+    .dob-highlight {
+      display: inline-block;
+      background: #fff0f6;
+      border: 1px solid #f8bbd0;
+      color: var(--deep);
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .age-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (min-width: 560px) {
+      .age-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+    .age-box {
+      background: linear-gradient(145deg, #fff0f6, #ffe4ee);
+      border: 1px solid #f8bbd0;
+      border-radius: 18px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+    .age-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--pink);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .age-label {
+      font-size: 0.82rem;
+      color: var(--deep);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-pill {
+      background: #fff9fb;
+      border: 1px dashed #f48fb1;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: #4a0024;
+      text-align: center;
+      font-weight: 600;
+    }
+    .dob-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #fce4ec;
+      font-size: 0.9rem;
+    }
+    .dob-row input[type="date"] {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid #f48fb1;
+      font-family: inherit;
+      color: var(--deep);
+      background: #fff;
+    }
+
     .shayari-box {
       background: linear-gradient(135deg, #fff0f6, #fce4ec);
       border-left: 5px solid var(--pink);
@@ -306,7 +385,7 @@
   <div class="container">
     <!-- Hero Card -->
     <section class="card hero">
-      <div class="badge">✨ SPECIAL BIRTHDAY EDITION ✨</div>
+      <div class="badge">✨ SPECIAL BIRTHDAY EDITION • 14 DECEMBER ✨</div>
       <div class="hero-emoji">🎂🎈💖</div>
       <h1>Happy Birthday, Sakshi!</h1>
       <p>
@@ -323,12 +402,52 @@
       <div class="surprise-output" id="main-surprise">
         🎁 <strong>Grand Birthday Wish:</strong> साक्षी, तुम जितनी प्यारी और खास हो, तुम्हारी दुनिया भी उतनी ही खूबसूरत और खुशनुमा हो। हर दिन एक नया तोहफ़ा लेकर आए! 💖🥳
       </div>
+    </section>
 
-      <!-- Optional Custom Song File Support -->
-      <div style="margin-top: 16px; display: none;" id="custom-audio-wrap">
-        <audio id="custom-audio" controls>
-          <source src="birthday-song.mp3" type="audio/mpeg" />
-        </audio>
+    <!-- Live Age Celebration Counter -->
+    <section class="card">
+      <h2>⏳ लाइव एज सेलिब्रेशन काउंटर (Live Celebration)</h2>
+      <div class="dob-highlight" id="dob-display">🎂 जन्मतिथि: 14 दिसंबर 2007</div>
+      <p style="font-size: 0.98rem;">
+        साक्षी के इस खूबसूरत सफ़र का हर सेकंड — खुशियों और यादों से भरा हुआ:
+      </p>
+
+      <div class="age-grid">
+        <div class="age-box">
+          <div class="age-num" id="age-years">0</div>
+          <div class="age-label">साल</div>
+        </div>
+        <div class="age-box">
+          <div class="age-num" id="age-months">0</div>
+          <div class="age-label">महीने</div>
+        </div>
+        <div class="age-box">
+          <div class="age-num" id="age-days">0</div>
+          <div class="age-label">दिन</div>
+        </div>
+        <div class="age-box">
+          <div class="age-num" id="age-hours">00</div>
+          <div class="age-label">घंटे</div>
+        </div>
+        <div class="age-box">
+          <div class="age-num" id="age-minutes">00</div>
+          <div class="age-label">मिनट</div>
+        </div>
+        <div class="age-box">
+          <div class="age-num" id="age-seconds">00</div>
+          <div class="age-label">सेकंड</div>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-pill" id="total-days-pill">🗓️ कुल दिन: --</div>
+        <div class="stat-pill" id="total-hours-pill">⏰ कुल घंटे: --</div>
+        <div class="stat-pill" id="next-bday-pill">🎂 अगला जन्मदिन: --</div>
+      </div>
+
+      <div class="dob-row">
+        <span>📅 जन्मतिथि बदलकर देखें:</span>
+        <input type="date" id="dob-input" value="2007-12-14" onchange="updateDobFromInput(this.value)" />
       </div>
     </section>
 
@@ -469,6 +588,91 @@
   </div>
 
   <script>
+    // 0. Live Age Celebration Counter
+    // साक्षी की जन्मतिथि: 14 दिसंबर 2007 (YYYY-MM-DD)
+    let SAKSHI_BIRTHDAY = '2007-12-14';
+
+    const hindiMonths = [
+      'जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून',
+      'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'
+    ];
+
+    function formatHindiDate(dateObj) {
+      return `${dateObj.getDate()} ${hindiMonths[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+    }
+
+    function updateDobFromInput(val) {
+      if (val) {
+        SAKSHI_BIRTHDAY = val;
+        updateLiveAgeCounter();
+      }
+    }
+
+    function pad2(n) {
+      return String(Math.max(0, n)).padStart(2, '0');
+    }
+
+    function updateLiveAgeCounter() {
+      const [y, m, d] = SAKSHI_BIRTHDAY.split('-').map(Number);
+      const birthDate = new Date(y, (m || 1) - 1, d || 1, 0, 0, 0);
+      const now = new Date();
+
+      if (isNaN(birthDate.getTime()) || birthDate > now) return;
+
+      document.getElementById('dob-display').textContent = `🎂 जन्मतिथि: ${formatHindiDate(birthDate)}`;
+
+      let years = now.getFullYear() - birthDate.getFullYear();
+      let months = now.getMonth() - birthDate.getMonth();
+      let days = now.getDate() - birthDate.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthLastDay;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      document.getElementById('age-years').textContent = years;
+      document.getElementById('age-months').textContent = months;
+      document.getElementById('age-days').textContent = days;
+      document.getElementById('age-hours').textContent = pad2(hours);
+      document.getElementById('age-minutes').textContent = pad2(minutes);
+      document.getElementById('age-seconds').textContent = pad2(seconds);
+
+      const diffMs = now - birthDate;
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+
+      document.getElementById('total-days-pill').textContent =
+        `🗓️ कुल दिन: ${totalDays.toLocaleString('hi-IN')}`;
+      document.getElementById('total-hours-pill').textContent =
+        `⏰ कुल घंटे: ${totalHours.toLocaleString('hi-IN')}`;
+
+      let nextBday = new Date(now.getFullYear(), birthDate.getMonth(), birthDate.getDate(), 0, 0, 0);
+      if (nextBday <= now) {
+        nextBday = new Date(now.getFullYear() + 1, birthDate.getMonth(), birthDate.getDate(), 0, 0, 0);
+      }
+      const remMs = nextBday - now;
+      const remDays = Math.floor(remMs / (1000 * 60 * 60 * 24));
+      const remHours = Math.floor((remMs / (1000 * 60 * 60)) % 24);
+      const isTodayBday =
+        now.getMonth() === birthDate.getMonth() && now.getDate() === birthDate.getDate();
+
+      document.getElementById('next-bday-pill').textContent = isTodayBday
+        ? '🎂 आज ही जन्मदिन है! 🎉'
+        : `🎂 अगला जन्मदिन: ${remDays} दिन ${remHours} घंटे`;
+    }
+
+    updateLiveAgeCounter();
+    setInterval(updateLiveAgeCounter, 1000);
+
     // 1. Create Floating Balloons
     const balloonEmojis = ['🎈', '🩷', '🎀', '✨', '🥳', '💖'];
     const balloonsContainer = document.getElementById('balloons');
@@ -529,7 +733,6 @@
       requestAnimationFrame(updateConfetti);
     }
     updateConfetti();
-    // Gentle confetti on initial load
     setTimeout(() => launchConfetti(65), 400);
 
     // 3. Main Surprise Button
